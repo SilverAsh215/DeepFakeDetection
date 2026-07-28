@@ -1,0 +1,129 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Model checkpoints and outputs
+RUN/
+logs/
+*.pth
+*.pt
+*.ckpt
+*.pkl
+*.h5
+
+# Data directories
+datasets/
+data/
+*.csv
+*.json
+!configs/*.json
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# TensorBoard
+runs/
+events.out.tfevents.*
+
+# Pre-trained models
+pre-trained/
+*.tar.gz
+*.tar
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+*.swp
+
+# Training artifacts
+training_config.txt
+training_history.csv
+training_report.md
+evaluation_report.txt
+evaluation.log
+evaluation_metrics.csv
+error_samples.csv
+error_samples_report.txt
+*_cm_simple.csv
+*_cm_simple_macro_f1_data.csv
+*_cm_simple_macro_f1_curve.png
+*_confusion_matrix.csv
+quality_report.txt
+feature_data.json
+nature_false_positives.txt
+feature_*.png
+
+
+# Model comparison artifacts
+model_comparison/
+
+# Analysis artifacts
+analysis/hyperparameter_issue.md
+analysis/augmentation_improvements.md
+
+# Redundant test copies  
+tests/train_teacher.py
+tests/swin_teacher.py
+tests/dda_alignment.py
+tests/gpu_dda_mixup.py
+tests/gem_pooling.py
+tests/pack_resource.py
+tests/sequence_attention_loss.py
+tests/threshold_search.py
+
+# Checkpoint directories (training outputs)
+checkpoints/
+paper/
+Dinov3/

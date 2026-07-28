@@ -1,0 +1,148 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deepfakedetection"
+version = "0.1.0"
+description = "DeepFake image detection using multi-modal feature fusion"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "DeepFake Detection Team"}
+]
+keywords = [
+    "deepfake",
+    "detection",
+    "computer-vision",
+    "machine-learning",
+    "pytorch",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "numpy>=1.24.0",
+    "matplotlib>=3.7.0",
+    "albumentations>=1.3.0",
+    "tqdm>=4.65.0",
+    "scikit-learn>=1.2.0",
+    "pandas>=2.0.0",
+    "seaborn>=0.12.0",
+    "umap-learn>=0.5.0",
+    "Pillow>=9.5.0",
+    "datasets>=2.12.0",
+    "einops>=0.6.0",
+    "timm>=0.9.0",
+    "opencv-python>=4.7.0",
+    "scipy>=1.10.0",
+    "pytorch-metric-learning>=2.0.0",
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.0.0",
+    "pre-commit>=3.0.0",
+]
+
+docs = [
+    "sphinx>=5.0.0",
+    "sphinx-rtd-theme>=1.2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/SilverAsh215/DeepFakeDetection"
+Repository = "https://github.com/SilverAsh215/DeepFakeDetection"
+Issues = "https://github.com/SilverAsh215/DeepFakeDetection/issues"
+
+[project.scripts]
+dfd-train-teacher = "scripts.train_teacher:main"
+dfd-train-distill = "scripts.train_distillation:main"
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+  | RUN
+  | logs
+  | datasets
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+multi_line_output = 3
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+ensure_newline_before_comments = true
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+    "albumentations.*",
+    "datasets.*",
+    "umap.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = []
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short --strict-markers"
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "*/tests/*",
+    "*/__init__.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+    "@abstractmethod",
+]

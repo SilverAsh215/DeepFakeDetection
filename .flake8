@@ -1,0 +1,27 @@
+[flake8]
+max-line-length = 100
+exclude = 
+    .git,
+    __pycache__,
+    build,
+    dist,
+    venv,
+    env,
+    .venv,
+    .eggs,
+    *.egg-info,
+    .tox,
+    .pytest_cache,
+    RUN,
+    logs,
+    datasets,
+    pre-trained
+
+ignore = 
+    E203,  # whitespace before ':'
+    E266,  # too many '#' for block comment
+    E501,  # line too long (handled by black)
+    W503,  # line break before binary operator
+
+per-file-ignores =
+    __init__.py:F401
